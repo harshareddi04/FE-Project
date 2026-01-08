@@ -1,0 +1,249 @@
+/* =============================== */
+/* 🌈 Global Background & Layout */
+/* =============================== */
+
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(
+    135deg,
+    #fff7e6,
+    #e8f5e9
+  );
+}
+
+/* Main container */
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* =============================== */
+/* 🧾 Headings */
+/* =============================== */
+
+h2 {
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+/* =============================== */
+/* 🔘 Buttons */
+/* =============================== */
+
+.btn {
+  border-radius: 20px;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.95;
+}
+
+/* =============================== */
+/* 🔍 Search Bar */
+/* =============================== */
+
+.input-group input {
+  border-radius: 20px 0 0 20px;
+}
+
+.input-group button {
+  border-radius: 0 20px 20px 0;
+}
+
+/* =============================== */
+/* 🍽 Recipe Cards */
+/* =============================== */
+
+.card {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+}
+
+.card-body h5 {
+  font-weight: bold;
+}
+
+.card-body p {
+  font-size: 14px;
+}
+
+/* Buttons inside cards */
+.card-body .btn {
+  margin: 5px;
+}
+
+/* =============================== */
+/* 🔢 Badge Numbers */
+/* =============================== */
+
+.badge {
+  font-size: 11px;
+}
+
+/* =============================== */
+/* 🍳 Recipe Details Page */
+/* =============================== */
+
+.recipe-img {
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  max-height: 350px;
+  object-fit: cover;
+}
+
+.recipe-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #198754;
+  margin-bottom: 15px;
+}
+
+.ingredient-list {
+  padding-left: 20px;
+  margin-bottom: 20px;
+}
+
+.ingredient-list li {
+  margin-bottom: 6px;
+}
+
+.recipe-desc {
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* =============================== */
+/* ⭐ Favorites Page */
+/* =============================== */
+
+.favorite-card {
+  background-color: #ffffff;
+  border-radius: 15px;
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.favorite-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.favorite-card img {
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+}
+
+.favorite-card .card-body {
+  text-align: center;
+}
+
+.favorite-card .btn {
+  margin: 5px;
+}
+
+/* =============================== */
+/* 🛒 Cart Page */
+/* =============================== */
+
+.cart-card {
+  background-color: #ffffff;
+  border-radius: 15px;
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cart-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.cart-card img {
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+}
+
+.cart-card .card-body {
+  text-align: center;
+}
+
+.cart-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #198754;
+  margin-bottom: 10px;
+}
+
+/* =============================== */
+/* 📱 Mobile Responsive Styling */
+/* =============================== */
+
+@media (max-width: 768px) {
+
+  /* Stack header buttons */
+  .d-flex.flex-column.flex-md-row .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Search bar stacked */
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-group input,
+  .input-group button {
+    width: 100%;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+
+  /* Reduce image sizes */
+  .card-img-top,
+  .favorite-card img,
+  .cart-card img {
+    height: 160px;
+  }
+
+  .recipe-img {
+    max-height: 250px;
+    margin-bottom: 15px;
+  }
+
+  .recipe-desc {
+    text-align: left;
+  }
+}
+
+/* =============================== */
+/* ✨ Small UI Enhancements */
+/* =============================== */
+
+p {
+  color: #6c757d;
+}
+
+#total {
+  font-weight: bold;
+  color: #198754;
+}
+
+

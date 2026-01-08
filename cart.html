@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container my-4">
+
+  <h2 class="mb-4">🛒 Cart</h2>
+
+  <button class="btn btn-danger btn-sm mb-3" onclick="clearCart()">
+     Clear Cart
+  </button>
+
+
+  <div class="row" id="cart"></div>
+
+  <div class="d-flex justify-content-end align-items-center mt-3 gap-3">
+  <h4 id="total" class="mb-0"></h4>
+
+  <button class="btn btn-success btn-sm">
+    Checkout
+  </button>
+</div>
+
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const container = document.getElementById("cart");
+let total = 0;
+
+if (cart.length === 0) {
+  container.innerHTML = "<p class='text-center'>Cart is empty</p>";
+}
+
+cart.forEach((item, index) => {
+  total += item.price;
+
+  fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${item.id}`)
+    .then(res => res.json())
+    .then(data => {
+      const m = data.meals[0];
+
+      container.innerHTML += `
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 cart-card">
+            <img src="${m.strMealThumb}" class="card-img-top">
+            <div class="card-body text-center">
+              <h5 class="card-title">${item.name}</h5>
+              <p class="cart-price">₹ ${item.price}</p>
+
+              <button class="btn btn-primary btn-sm"
+                onclick="viewRecipe('${item.id}')">
+                View Recipe
+              </button>
+
+              <button class="btn btn-danger btn-sm"
+                onclick="removeItem(${index})">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+});
+
+document.getElementById("total").innerText = "Total Amount: ₹ " + total;
+
+function viewRecipe(id) {
+  // SAME TAB navigation
+  window.location.href = `recipe.html?id=${id}`;
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCounts();
+  location.reload();
+}
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
